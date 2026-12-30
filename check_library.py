@@ -58,6 +58,11 @@ def main():
         print(f'{name!r}: {files:,} files | {size:,} bytes')
         for path in support:
             print(f'  possible support folder: {path!r}')
+    if report:
+        label = 'Partial total' if warnings else 'Total'
+        count = sum(row[1] for row in report)
+        total_bytes = sum(row[2] for row in report)
+        print(f'{label}: {count:,} files | {total_bytes:,} bytes')
     for warning in warnings:
         print(warning, file=sys.stderr)
     return 1 if warnings else 0
